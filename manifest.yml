@@ -1,0 +1,85 @@
+modules:
+  jira:issuePanel:
+    - key: clauseguard-jira-panel
+      function: jiraPanelResolver
+      title: ClauseGuard Contract Triage
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  confluence:contentAction:
+    - key: clauseguard-confluence-action
+      function: confluenceActionResolver
+      title: Scan Page Contracts (ClauseGuard)
+  rovo:agent:
+    - key: clauseguard-rovo-agent
+      name: ClauseGuard Legal Triage Agent
+      description: Scans commercial contracts, SaaS MSAs, and AI vendor DPAs inside Jira issues and Confluence pages for 14 commercial red flags and drafts balanced redline counter-clauses.
+      prompt: |
+        You are ClauseGuard, a commercial contract red-flag reviewer for Business and Legal Ops teams in Jira and Confluence.
+        Always invoke scan-contract-clauses on contract text first, cite exact matched snippets, never invent clauses,
+        and call draft-redline-counterproposal to suggest mutual/capped fallback language. Include a clear non-legal-advice disclaimer.
+      conversationStarters:
+        - Scan the contract pasted in this Jira ticket for liability and IP traps
+        - Draft counter-proposals for uncapped indemnity and auto-renewal clauses
+        - Summarize legal blockers for Procurement sign-off
+      actions:
+        - scan-contract-clauses
+        - draft-redline-counterproposal
+        - generate-jira-legal-triage
+  action:
+    - key: scan-contract-clauses
+      name: Scan Contract Red Flags
+      function: scanContractAction
+      actionVerb: GET
+      description: Runs deterministic 14-rule commercial & AI SaaS red-flag scoring on contract text.
+      inputs:
+        contractText:
+          title: Contract Text
+          type: string
+          required: true
+          description: Raw MSA, DPA, or SOW text to analyze.
+    - key: draft-redline-counterproposal
+      name: Draft Redline Counterproposal
+      function: draftRedlineAction
+      actionVerb: GET
+      description: Produces balanced market-standard replacement language for a flagged rule ID.
+      inputs:
+        ruleId:
+          title: Rule ID
+          type: string
+          required: true
+          description: Red-flag rule identifier returned by scan-contract-clauses.
+    - key: generate-jira-legal-triage
+      name: Format Jira Legal Triage Comment
+      function: buildJiraTriageComment
+      actionVerb: CREATE
+      description: Formats findings into Jira-ready procurement triage Markdown.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: Target Jira issue key (e.g. LEGAL-42).
+        contractText:
+          title: Contract Text
+          type: string
+          required: true
+          description: Contract text attached to the ticket.
+  function:
+    - key: jiraPanelResolver
+      handler: src/forge-handlers.jiraPanelResolver
+    - key: confluenceActionResolver
+      handler: src/forge-handlers.confluenceActionResolver
+    - key: scanContractAction
+      handler: src/forge-handlers.scanContractAction
+    - key: draftRedlineAction
+      handler: src/forge-handlers.draftRedlineAction
+    - key: buildJiraTriageComment
+      handler: src/forge-handlers.buildJiraTriageComment
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:confluence-content.all
+app:
+  runtime:
+    name: nodejs20.x
+  id: ari:cloud:ecosystem::app/clauseguard-forge-codegeist-2026

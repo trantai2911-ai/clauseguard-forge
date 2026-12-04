@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseGuard for Jira &amp; Confluence — Rovo Legal Triage &amp; Contract Red-Flag Agent</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">ATLASSIAN CODEGEIST 2026 · APPS FOR BUSINESS TEAMS + ROVO AGENT + MCP</div>
+        <h1>ClauseGuard for Jira &amp; Confluence</h1>
+        <p class="subtitle">Zero-hallucination Atlassian Forge + Rovo Agent scanning Jira tickets &amp; Confluence vendor pages for 14 commercial/AI contract traps with one-click redline counter-clauses.</p>
+      </div>
+      <div class="badges">
+        <span class="chip chip-blue">Forge Node 20 · Rovo + MCP</span>
+        <a class="chip link-chip" href="https://github.com/trantai2911-ai/clauseguard-forge" target="_blank" rel="noopener">GitHub MIT</a>
+      </div>
+    </header>
+
+    <section class="grid-two">
+      <div class="card">
+        <div class="card-head">
+          <h2>1. Jira Issue / Confluence Page Contract Input</h2>
+          <select id="sampleSelect"></select>
+        </div>
+        <div class="row-inline">
+          <label for="issueKeyInput">Jira Issue Key:</label>
+          <input id="issueKeyInput" type="text" value="LEGAL-104" />
+          <button id="scanBtn" class="primary-btn" type="button">Run Rovo Triage Scan</button>
+        </div>
+        <textarea id="contractInput" rows="11" placeholder="Paste any SaaS MSA, AI Vendor DPA, or Agency SOW here..."></textarea>
+        <p class="disclaimer">Runs 100% deterministically in-browser or inside Atlassian Forge Node 20. Informational triage only — not legal advice.</p>
+      </div>
+
+      <div class="card">
+        <h2>2. Risk Score &amp; Rovo Action Trace</h2>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div class="lbl">Risk Score</div>
+            <div id="scoreVal" class="val">—</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Verdict</div>
+            <div id="verdictVal" class="val">—</div>
+          </div>
+          <div class="kpi">
+            <div class="lbl">Red Flags Found</div>
+            <div id="countVal" class="val">—</div>
+          </div>
+        </div>
+        <p id="summaryText" class="summary"></p>
+        <div class="rovo-box">
+          <div class="rovo-title">Forge Rovo Agent Execution Trace (<code>clauseguard-rovo-agent</code>)</div>
+          <div id="rovoTrace" class="rovo-steps"></div>
+        </div>
+        <div class="actions">
+          <button id="copyJiraBtn" class="primary-btn" type="button">Copy Jira Triage Comment</button>
+          <button id="downloadJsonBtn" class="ghost-btn" type="button">Export JSON Report</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Flagged Contract Traps &amp; Balanced Redline Counter-Clauses</h2>
+      <div id="findingsList" class="findings"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Generated Jira Legal Triage Comment Preview</h2>
+      <pre id="jiraPreview" class="pre"></pre>
+    </section>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

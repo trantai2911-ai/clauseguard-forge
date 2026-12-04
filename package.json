@@ -1,0 +1,30 @@
+{
+  "name": "clauseguard-forge",
+  "version": "1.0.0",
+  "description": "ClauseGuard for Jira & Confluence — Atlassian Forge Rovo Legal Triage Agent, 14-Rule Red-Flag Contract Analyzer & stdio MCP Server for Codegeist 2026.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Tai Tran (@trantai2911)",
+  "bin": {
+    "clauseguard": "./cli/clauseguard.mjs",
+    "clauseguard-mcp": "./mcp/server.mjs"
+  },
+  "scripts": {
+    "test": "node test/test-clauseguard.mjs",
+    "scan": "node cli/clauseguard.mjs --sample msa --format md",
+    "mcp": "node mcp/server.mjs",
+    "mcp:smoke": "node cli/clauseguard.mjs --mcp-smoke"
+  },
+  "keywords": [
+    "atlassian-forge",
+    "rovo",
+    "mcp-server",
+    "jira",
+    "confluence",
+    "contract-review",
+    "codegeist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
