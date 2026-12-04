@@ -39,7 +39,7 @@ SLIDES = [
     },
     {
         "title": "Live Triage Walkthrough (LEGAL-104 High-Risk MSA)",
-        "subtitle": "Score 74/100 CRITICAL · 6 Red Flags Caught Instantly",
+        "subtitle": "Score 82/100 CRITICAL · 7 Red Flags Caught Instantly",
         "bullets": [
             "[CRITICAL] UNCAPPED_LIABILITY & AI_MODEL_TRAINING_RIGHTS detected",
             "[HIGH] ONE_SIDED_INDEMNITY, AUTO_RENEWAL_LOCK & NO_DPA_SUBPROCESSOR_NOTICE",
@@ -69,7 +69,7 @@ NARRATION = (
     "Meet ClauseGuard for Jira and Confluence, an Atlassian Forge app, Rovo Legal Triage Agent, and MCP server built for Codegeist 2026. "
     "Procurement and legal operations teams lose days hunting through vendor contracts inside Jira tickets for uncapped liability, silent 90-day auto-renewal locks, or hidden clauses allowing vendors to train AI models on company data. "
     "ClauseGuard runs a deterministic 14-rule analyzer inside Forge Node 20 and Rovo, quoting exact flagged snippets and drafting balanced mutual fallback clauses in one click. "
-    "On sample ticket LEGAL-104, ClauseGuard catches six critical and high-risk clauses, scores 74 out of 100, and formats a ready-to-post Jira triage table with zero hallucinated text. "
+    "On sample ticket LEGAL-104, ClauseGuard catches seven critical and high-risk clauses, scores 82 out of 100, and formats a ready-to-post Jira triage table with zero hallucinated text. "
     "Try the live interactive simulator on GitHub Pages or inspect our six automated tests today."
 )
 
