@@ -1,12 +1,16 @@
 modules:
   jira:issuePanel:
     - key: clauseguard-jira-panel
-      function: jiraPanelResolver
+      resource: clauseguard-ui
+      resolver:
+        function: jiraPanelResolver
       title: ClauseGuard Contract Triage
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   confluence:contentAction:
     - key: clauseguard-confluence-action
-      function: confluenceActionResolver
+      resource: clauseguard-ui
+      resolver:
+        function: confluenceActionResolver
       title: Scan Page Contracts (ClauseGuard)
   rovo:agent:
     - key: clauseguard-rovo-agent
@@ -65,15 +69,18 @@ modules:
           description: Contract text attached to the ticket.
   function:
     - key: jiraPanelResolver
-      handler: src/forge-handlers.jiraPanelResolver
+      handler: forge-handlers.jiraPanelResolver
     - key: confluenceActionResolver
-      handler: src/forge-handlers.confluenceActionResolver
+      handler: forge-handlers.confluenceActionResolver
     - key: scanContractAction
-      handler: src/forge-handlers.scanContractAction
+      handler: forge-handlers.scanContractAction
     - key: draftRedlineAction
-      handler: src/forge-handlers.draftRedlineAction
+      handler: forge-handlers.draftRedlineAction
     - key: buildJiraTriageComment
-      handler: src/forge-handlers.buildJiraTriageComment
+      handler: forge-handlers.buildJiraTriageComment
+resources:
+  - key: clauseguard-ui
+    path: static/panel
 permissions:
   scopes:
     - read:jira-work
@@ -81,5 +88,5 @@ permissions:
     - read:confluence-content.all
 app:
   runtime:
-    name: nodejs20.x
-  id: ari:cloud:ecosystem::app/clauseguard-forge-codegeist-2026
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
