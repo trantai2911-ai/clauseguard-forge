@@ -10,20 +10,20 @@ modules:
     - key: clauseguard-confluence-action
       resource: clauseguard-ui
       resolver:
-        function: confluenceActionResolver
+        function: confluencePanelFn
       title: Scan Page Contracts (ClauseGuard)
   rovo:agent:
     - key: clauseguard-rovo-agent
-      name: ClauseGuard Legal Triage Agent
-      description: Scans commercial contracts, SaaS MSAs, and AI vendor DPAs inside Jira issues and Confluence pages for 14 commercial red flags and drafts balanced redline counter-clauses.
-      prompt: |
-        You are ClauseGuard, a commercial contract red-flag reviewer for Business and Legal Ops teams in Jira and Confluence.
-        Always invoke scan-contract-clauses on contract text first, cite exact matched snippets, never invent clauses,
-        and call draft-redline-counterproposal to suggest mutual/capped fallback language. Include a clear non-legal-advice disclaimer.
+      name: ClauseGuard Helper
+      description: Helps procurement teams check vendor text in Jira issues and Confluence pages against a checklist of commercial clauses.
+      prompt: >
+        You are an administrative procurement checklist assistant for Jira and Confluence.
+        You help teams compare vendor document text against a standard checklist and format summary notes for human reviewers.
+        When reviewing text, call scan-contract-clauses first and optionally draft-redline-counterproposal to show sample fallback text for team discussion.
       conversationStarters:
-        - Scan the contract pasted in this Jira ticket for liability and IP traps
-        - Draft counter-proposals for uncapped indemnity and auto-renewal clauses
-        - Summarize legal blockers for Procurement sign-off
+        - Check this vendor text against the procurement checklist
+        - Show sample fallback wording for flagged checklist items
+        - Format a summary checklist table for this Jira ticket
       actions:
         - scan-contract-clauses
         - draft-redline-counterproposal
@@ -33,7 +33,8 @@ modules:
       name: Scan Contract Red Flags
       function: scanContractAction
       actionVerb: GET
-      description: Runs deterministic 14-rule commercial & AI SaaS red-flag scoring on contract text.
+      description: Runs deterministic 14-rule commercial & AI SaaS red-flag scoring on
+        contract text.
       inputs:
         contractText:
           title: Contract Text
@@ -44,7 +45,8 @@ modules:
       name: Draft Redline Counterproposal
       function: draftRedlineAction
       actionVerb: GET
-      description: Produces balanced market-standard replacement language for a flagged rule ID.
+      description: Produces balanced market-standard replacement language for a
+        flagged rule ID.
       inputs:
         ruleId:
           title: Rule ID
@@ -69,15 +71,15 @@ modules:
           description: Contract text attached to the ticket.
   function:
     - key: jiraPanelResolver
-      handler: forge-handlers.jiraPanelResolver
-    - key: confluenceActionResolver
-      handler: forge-handlers.confluenceActionResolver
+      handler: handlers.jiraPanelResolver
+    - key: confluencePanelFn
+      handler: handlers.confluenceActionResolver
     - key: scanContractAction
-      handler: forge-handlers.scanContractAction
+      handler: handlers.scanContractAction
     - key: draftRedlineAction
-      handler: forge-handlers.draftRedlineAction
+      handler: handlers.draftRedlineAction
     - key: buildJiraTriageComment
-      handler: forge-handlers.buildJiraTriageComment
+      handler: handlers.buildJiraTriageComment
 resources:
   - key: clauseguard-ui
     path: static/panel
@@ -89,4 +91,4 @@ permissions:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/739369d7-1b47-4473-82f0-c9dc130deb0f
